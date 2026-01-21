@@ -1,6 +1,6 @@
 import request from "supertest";
 import app from "../src/app";
-import { addNewPlayer, calculateRating, getAllPlayers, getPlayerById } from "../src/services/playerServices";
+import { addNewPlayer, getAllPlayers, getPlayerById, players } from "../src/services/playerServices";
 
 describe("GET /api/v1/health", ()=> {
     it("should return all required fields", async ()=> {
@@ -27,3 +27,30 @@ describe("playerServices creates new player", ()=>{
         // Assert
         expect(result).toBe(expected)
     }})
+
+describe("playerService getAllPlayers fetches all players", ()=>{
+    it("returns the full listing of players", ()=>{
+        //Arrange
+        let expected = players
+
+        // Act
+        const result = getAllPlayers()
+
+        // Assert
+        expect(result).toBe(expected)
+    })
+})
+
+describe("playerServices returns player by id", ()=>{
+    it("should return the desired player", ()=>{
+        //Arrange
+        let playerId = 1
+        let expected = {id: 1, name: "ShadowStrike", wins: 25, losses: 5, totalScore: 28500}
+        
+        // Act
+        const result = getPlayerById(playerId)
+
+        // Assert
+        expect(result).toBe(expected)
+    })
+})
